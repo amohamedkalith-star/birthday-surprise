@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> 21st Happy Birthday Azhi ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #100510;
+    color: white;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #68104455, transparent 40%),
+    radial-gradient(circle at 80% 80%, #a51c4d33, transparent 40%);
+    z-index: -1;
+}
+
+/* SLIDES */
+
+.slide {
+    position: absolute;
+    inset: 0;
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+.slide.active {
+    display: flex;
+    animation: slideIn 1s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.content {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 5;
+    padding: 35px 10px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    color: #ff8db5;
+    text-shadow: 0 0 20px #ff1768;
+    margin: 20px 0;
+}
+
+h2 {
+    color: #ff9cbe;
+    font-size: clamp(25px, 5vw, 38px);
+    margin: 20px 0;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #ffd4e2;
+}
+
+.main-heart {
+    font-size: 85px;
+    animation: heartbeat 1.2s infinite;
+    display: inline-block;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.15); }
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 32px;
+    background: linear-gradient(45deg,#ff1768,#ff72a0);
+    border: none;
+    border-radius: 40px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff176877;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #ff1768;
+}
+
+/* INPUT */
+
+input {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 25px auto 0;
+    padding: 17px;
+    border: 1px solid #ff8bb5;
+    background: #ffffff12;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+}
+
+input::placeholder {
+    color: #d9a5ba;
+}
+
+#error {
+    color: #ff9dbb;
+    margin-top: 15px;
+}
+
+/* GLOWING TEXT */
+
+.love-text {
+    font-size: clamp(35px, 8vw, 65px);
+    color: #ff6fa5;
+    font-weight: bold;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff1768; }
+    to { text-shadow: 0 0 35px #ff1768, 0 0 60px #ff1768; }
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    animation: floatHeart linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatHeart {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ROSE PETALS */
+
+.petal {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    z-index: 9;
+    animation: falling linear forwards;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* LETTER */
+
+.letter {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff0c;
+    border: 1px solid #ff6d9d66;
+    border-radius: 20px;
+    line-height: 2;
+    color: #ffe0eb;
+    box-shadow: 0 0 30px #ff176822;
+}
+
+/* MEMORIES */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.memory {
+    background: #ffffff0c;
+    padding: 12px;
+    border: 1px solid #ff6d9d66;
+    border-radius: 18px;
+    transition: .4s;
+}
+
+.memory:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 25px #ff176877;
+}
+
+.memory img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.memory p {
+    font-size: 16px;
+    padding: 12px 3px;
+}
+
+/* PROMISES */
+
+.promise {
+    max-width: 650px;
+    margin: 13px auto;
+    padding: 16px;
+    background: #ff17681c;
+    border: 1px solid #ff6d9d55;
+    border-radius: 15px;
+    color: #ffe0eb;
+    transition: .3s;
+}
+
+.promise:hover {
+    transform: scale(1.04);
+    background: #ff17683d;
+}
+
+/* FINAL CAKE */
+
+.cake {
+    font-size: 110px;
+    animation: cakeBounce 1.5s infinite;
+}
+
+@keyframes cakeBounce {
+    50% { transform: translateY(-15px); }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .content { padding: 25px 5px; }
+    .letter { padding: 20px; }
+    .memory img { height: 220px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPTIONAL BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="loves.mp3.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- SLIDE 1: BIRTHDAY LOCK -->
+
+<div class="slide active" id="slide1">
+    <div class="content">
+
+        <div class="main-heart">🎂</div>
+
+        <h1>Happy Birthday 21st!</h1>
+
+        <h2>My Beautiful Azhi ❤️</h2>
+
+        <p>
+            Today is all about you.<br>
+            I have prepared something special for you.
+        </p>
+
+        <p style="margin-top:25px;color:#ff9cbe">
+            To unlock your birthday surprise,<br>
+            type <strong>LOVE YOU</strong> below ❤️
+        </p>
+
+        <input
+            type="text"
+            id="answer"
+            placeholder="Type LOVE YOU here..."
+            autocomplete="off"
+        >
+
+        <button class="btn" onclick="unlock()">
+            UNLOCK MY SURPRISE ❤️
+        </button>
+
+        <p id="error"></p>
+
+    </div>
+</div>
+
+
+<!-- SLIDE 2: LOVE YOU TOO -->
+
+<div class="slide" id="slide2">
+    <div class="content">
+
+        <div class="main-heart">💖</div>
+
+        <div class="love-text">
+            I LOVE YOU TOO!
+        </div>
+
+        <h1>AZHI 🥹</h1>
+
+        <p>
+            You just unlocked my heart.<br>
+            And now, let me show you how special you are to me.
+        </p>
+
+        <button class="btn" onclick="nextSlide(3)">
+            CONTINUE MY LOVE ❤️
+        </button>
+
+    </div>
+</div>
+
+
+<!-- SLIDE 3: BIRTHDAY WISH -->
+
+<div class="slide" id="slide3">
+    <div class="content">
+
+        <div class="main-heart">🎂</div>
+
+        <h1>Happy Birthday My Love!</h1>
+
+        <h2>To My Favourite Person ❤️</h2>
+
+        <p>
+            On this beautiful day, I just want to remind you
+            how special you are to me.
+
+            <br><br>
+
+            May your life be filled with endless happiness,
+            beautiful moments, success and love.
+
+            <br><br>
+
+            You deserve all the happiness in this world.
+        </p>
+
+        <button class="btn" onclick="nextSlide(4)">
+            OUR BEAUTIFUL MEMORIES 📸
+        </button>
+
+    </div>
+</div>
+
+
+<!-- SLIDE 4: MEMORIES -->
+
+<div class="slide" id="slide4">
+    <div class="content">
+
+        <h1>Our Beautiful Memories ❤️</h1>
+
+        <p>
+            Every picture has a story.<br>
+            Every memory has a feeling.<br>
+            And every moment with you is special.
+        </p>
+
+        <div class="gallery">
+
+            <div class="memory">
+                <img src="photo1.jpeg" alt="Memory 1">
+                <p>One of my favourite memories ❤️</p>
+            </div>
+
+            <div class="memory">
+                <img src="photo 2.jpeg" alt="Memory 2">
+                <p>A moment I'll never forget 💗</p>
+            </div>
+
+            <div class="memory">
+                <img src="photo 3.jpeg" alt="Memory 3">
+                <p>My happiness in one picture 🥹</p>
+            </div>
+
+            <div class="memory">
+                <img src="photo 4.jpeg" alt="Memory 4">
+                <p>More memories to come 💕</p>
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="nextSlide(5)">
+            A LETTER FOR YOU 💌
+        </button>
+
+    </div>
+</div>
+
+
+<!-- SLIDE 5: EMOTIONAL LOVE LETTER -->
+
+<div class="slide" id="slide5">
+    <div class="content">
+
+        <div class="main-heart">💌</div>
+
+        <h1>A Letter From My Heart</h1>
+
+        <div class="letter">
+
+            My Dear Azhisha,
+
+            <br><br>
+
+            Sometimes I wonder how one person can become
+            so important in someone's life.
+
+            And then I think about you.
+
+            <br><br>
+
+            I may not be perfect. Sometimes I make mistakes.
+            Sometimes I may not express my feelings properly.
+
+            But please never doubt how special you are to me.
+
+            <br><br>
+
+            I want to share my happiest moments with you.
+            I want to make you smile when you're sad.
+            I want to stand beside you during difficult days.
+
+            <br><br>
+
+            I don't want just beautiful moments.
+            I want real memories, laughter, understanding
+            and a lifetime of togetherness.
+
+            <br><br>
+
+            No matter how many birthdays pass,
+            I hope I get to wish you every year.
+
+            <br><br>
+
+            <strong>With all my love, Forever Yours ❤️</strong>
+
+        </div>
+
+        <button class="btn" onclick="nextSlide(6)">
+            MY PROMISES TO YOU 🫶
+        </button>
+
+    </div>
+</div>
+
+
+<!-- SLIDE 6: PROMISES -->
+
+<div class="slide" id="slide6">
+    <div class="content">
+
+        <div class="main-heart">🫶</div>
+
+        <h1>My Promises To You</h1>
+
+        <div class="promise">❤️ I promise to respect your feelings.</div>
+
+        <div class="promise">💕 I promise to stand beside you.</div>
+
+        <div class="promise">🥹 I promise to listen and understand you.</div>
+
+        <div class="promise">🌹 I promise to create beautiful memories with you.</div>
+
+        <div class="promise">💗 I promise to keep choosing you.</div>
+
+        <button class="btn" onclick="nextSlide(7)">
+            ONE LAST SURPRISE 🎁
+        </button>
+
+    </div>
+</div>
+
+
+<!-- SLIDE 7: FINAL BIRTHDAY CELEBRATION -->
+
+<div class="slide" id="slide7">
+    <div class="content">
+
+        <div class="cake">🎂</div>
+
+        <h1>Happy Birthday Azhisha!</h1>
+
+        <div class="love-text">
+            I LOVE YOU ❤️
+        </div>
+
+        <p>
+            If I could live my life again,<br>
+            I would still hope to find you.
+
+            <br><br>
+
+            And if I had to choose again,<br>
+            I would still choose you.
+
+            <br><br>
+
+            You are special.<br>
+            You are loved.<br>
+            And you will always have a special place in my heart.
+        </p>
+
+        <h2>Forever Yours 💖</h2>
+
+        <button class="btn" onclick="celebrate()">
+            CELEBRATE YOUR DAY 🎉
+        </button>
+
+        <p id="finalMessage" style="margin-top:20px"></p>
+
+    </div>
+</div>
+
+
+<script>
+
+/* NAVIGATION */
+
+function nextSlide(number) {
+
+    document.querySelectorAll(".slide").forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    document.getElementById("slide" + number).classList.add("active");
+
+    // Start special animations
+    for(let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+
+    if(number === 7) {
+        for(let i = 0; i < 15; i++) {
+            setTimeout(createPetal, i * 150);
+        }
+    }
+
+    window.scrollTo(0,0);
+}
+
+
+/* LOVE YOU UNLOCK */
+
+function unlock() {
+
+    const answer = document.getElementById("answer").value.trim().toUpperCase();
+
+    if(answer === "LOVE YOU") {
+
+        document.getElementById("error").innerText = "";
+
+        // Try playing the optional background song
+        const music = document.getElementById("bgMusic");
+        music.play().catch(() => {});
+
+        nextSlide(2);
+
+        for(let i = 0; i < 50; i++) {
+            setTimeout(createHeart, i * 70);
+        }
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "Please type LOVE YOU to open your birthday surprise ❤️";
+
+    }
+}
+
+
+/* ENTER KEY */
+
+document.getElementById("answer").addEventListener("keydown", function(e) {
+    if(e.key === "Enter") {
+        unlock();
+    }
+});
+
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["❤️","💗","💕","💖","💘"][Math.floor(Math.random() * 5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+
+
+/* FALLING ROSE PETALS */
+
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.innerHTML = ["🌹","🌸","💮"][Math.floor(Math.random() * 3)];
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    petal.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    petal.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 11000);
+}
+
+setInterval(createPetal, 1200);
+
+
+/* FINAL CELEBRATION */
+
+function celebrate() {
+
+    document.getElementById("finalMessage").innerHTML =
+    "🎉 May all your dreams come true! ❤️<br><br>" +
+    "You deserve the whole world, my love! love you chellameyyy see you soon insha Allah 🥹";
+
+    for(let i = 0; i < 100; i++) {
+        setTimeout(createHeart, i * 40);
+    }
+
+    for(let i = 0; i < 40; i++) {
+        setTimeout(createPetal, i * 80);
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+
